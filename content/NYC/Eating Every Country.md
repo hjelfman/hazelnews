@@ -53,3 +53,5 @@
 | Reef Al-Yemen                        | Yemen           | Little Yemen     | -                    |
 | Spitzenhaus33                        | German          | Greenpoint       | -                    |
 | B&D Halal                            | Ghana           | Hudson Yards     | -                    |
+| Cocoran                              | Japan           | Chinatown        | -                    |
+| Lalibela                             | Ethiopia        | DC               | -                    |
