@@ -51,3 +51,4 @@
 | Manousheh                            | Lebanese    | Chinatown        | -                |
 | Jajaja                               | Mexican     | -                | Vegan            |
 | Reef Al-Yemen                        | Yemen       | Little Yemen     | -                |
+| Banh Mi Saigon                       | Vietnamese  | Chinatown        | -                |
