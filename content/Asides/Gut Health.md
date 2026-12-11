@@ -2,8 +2,8 @@
 title: Things that Work
 draft: false
 tags:
-  - aside
-  - medicine
+  - "#aside"
+  - "#medicine"
 date: 2026-12-11
 ---
 ### Things that help my gut
