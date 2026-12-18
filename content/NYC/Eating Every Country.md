@@ -67,3 +67,4 @@ date: 2026-11-25
 | Utshob                               | Bangladeshi      | East Village      | -                    | ⭐    |         |
 | Vinnie's Pizzaria                    | American-Italian | Williamsburg      | Vegan                | ⭐    |         |
 | Two Boots Pizza                      | American-Italian | Greenwich Village | Vegan                | ⭐    |         |
+| Uptown Veg                           | Jamaican         | Central Harlem    | Vegan                |      |         |
