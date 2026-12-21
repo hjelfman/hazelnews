@@ -1,3 +1,501 @@
 @use "./variables.scss" as *;
 
-// put your custom CSS here!
+// ============================================================================
+// Hazel's Bough — Field Notebook Theme for Quartz v5.2.2
+// Warm cream cotton paper & iron-gall/sepia ink (light mode)
+// Dim espresso desk & soft ivory night-ink (dark mode)
+// ============================================================================
+
+:root {
+  --paper-desk: #efe6d2;
+  --paper-sheet: #fbf6eb;
+  --paper-card: #f4ecdb;
+  --paper-rule: rgba(139, 118, 88, 0.14);
+  --paper-margin-line: rgba(176, 92, 78, 0.26);
+  --paper-shadow: 0 2px 10px rgba(45, 36, 24, 0.06), 0 1px 0 rgba(45, 36, 24, 0.04);
+  --paper-card-shadow: 2px 3px 0 rgba(59, 53, 44, 0.06);
+  --paper-grain-opacity: 0.032;
+  --highlighter-sweep: rgba(235, 198, 92, 0.34);
+  --ink-underline: rgba(44, 74, 98, 0.38);
+  --ink-stitch: rgba(156, 145, 125, 0.55);
+}
+
+:root[saved-theme="dark"] {
+  --paper-desk: #141210;
+  --paper-sheet: #1f1c18;
+  --paper-card: #24201b;
+  --paper-rule: rgba(212, 196, 170, 0.075);
+  --paper-margin-line: rgba(201, 128, 106, 0.22);
+  --paper-shadow: 0 4px 18px rgba(0, 0, 0, 0.36), 0 1px 0 rgba(255, 240, 214, 0.04);
+  --paper-card-shadow: 2px 3px 0 rgba(0, 0, 0, 0.24);
+  --paper-grain-opacity: 0.024;
+  --highlighter-sweep: rgba(201, 158, 72, 0.24);
+  --ink-underline: rgba(143, 176, 199, 0.42);
+  --ink-stitch: rgba(139, 129, 115, 0.42);
+}
+
+// ----------------------------------------------------------------------------
+// 1. Desk Surface & Subtle Paper Grain
+// ----------------------------------------------------------------------------
+body {
+  background-color: var(--paper-desk);
+  color: var(--darkgray);
+  position: relative;
+  min-height: 100vh;
+}
+
+// Zero-dependency inline SVG grain overlay
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9998;
+  opacity: var(--paper-grain-opacity);
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 200px 200px;
+}
+
+// ----------------------------------------------------------------------------
+// 2. Center Notebook Sheet & Single Vertical Margin Rule
+//    In Quartz v5 DefaultFrame.tsx, .page-header is INSIDE .center, NOT above it.
+//    So the card frame & vertical margin rule belong strictly on .center, and
+//    the top spacing moves from .page-header onto .center to prevent a gap.
+// ----------------------------------------------------------------------------
+.page > #quartz-body {
+  @media all and ($desktop) {
+    column-gap: 2rem;
+    padding: 0 1.5rem;
+  }
+
+  & .center {
+    background-color: var(--paper-sheet);
+    border: 1px solid var(--lightgray);
+    border-radius: 3px;
+    box-shadow: var(--paper-shadow);
+    margin-top: $topSpacing;
+    padding: 2rem 2.25rem 2.25rem 3.5rem;
+    box-sizing: border-box;
+    position: relative;
+
+    // Single vertical red/sepia notebook margin line
+    &::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 2.35rem;
+      width: 1px;
+      background-color: var(--paper-margin-line);
+      pointer-events: none;
+    }
+
+    @media all and ($mobile) {
+      margin-top: 1rem;
+      padding: 1.25rem 1.25rem 1.75rem 1.65rem;
+      &::before {
+        left: 0.85rem;
+      }
+    }
+
+    // Hide the dangling divider when afterBody (.page-footer) has no plugins
+    > hr:has(+ .page-footer:empty) {
+      display: none;
+    }
+  }
+
+  // .page-header lives inside .center in Quartz v5 — keep it borderless & flush
+  & .page-header {
+    background: transparent;
+    border: none;
+    border-bottom: 1px dashed var(--ink-stitch);
+    border-radius: 0;
+    box-shadow: none;
+    margin: 0 0 1.35rem 0;
+    padding: 0 0 1rem 0;
+
+    &::before {
+      display: none;
+    }
+  }
+
+  // Keep full-width & minimal frames comfortable without the margin rule
+  .page[data-frame="full-width"] & .center,
+  .page[data-frame="minimal"] & .center {
+    margin-top: 1.5rem;
+    padding-left: 2.25rem;
+    &::before {
+      display: none;
+    }
+  }
+}
+
+// ----------------------------------------------------------------------------
+// 3. Typography & Fountain-Pen Ink Details
+// ----------------------------------------------------------------------------
+.page-title {
+  font-family: var(--headerFont);
+  font-style: italic;
+  font-weight: 600;
+  font-size: 1.65rem;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+
+  a {
+    color: var(--dark);
+    background-image: none !important;
+    text-decoration: none;
+
+    &:hover {
+      color: var(--tertiary);
+    }
+  }
+}
+
+article {
+  font-size: 1.03rem;
+
+  p,
+  li {
+    line-height: 1.72;
+  }
+
+  > h1:first-child,
+  .article-title {
+    margin-top: 0.35rem;
+    letter-spacing: -0.02em;
+    font-weight: 600;
+    color: var(--dark);
+  }
+
+  h2 {
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    padding-bottom: 0.35rem;
+    border-bottom: 1px solid var(--lightgray);
+  }
+
+  h3 {
+    font-style: italic;
+    font-weight: 500;
+    color: var(--dark);
+  }
+
+  hr {
+    height: 0;
+    background: none;
+    border: none;
+    border-top: 1px dashed var(--ink-stitch);
+    margin: 2rem 0;
+  }
+}
+
+// Metadata, breadcrumbs & note properties as neat margin-card ink
+.content-meta,
+.breadcrumb-container {
+  font-family: var(--codeFont);
+  font-size: 0.78rem;
+  color: var(--gray);
+  letter-spacing: 0.01em;
+}
+
+.content-meta {
+  font-style: italic;
+}
+
+// Underlined ink links with subtle highlighter wash on hover
+article a,
+footer a,
+.backlinks a {
+  text-decoration: none;
+  background-image: linear-gradient(var(--ink-underline), var(--ink-underline));
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  background-size: 100% 1px;
+  transition: color 0.18s ease, background-color 0.18s ease, background-size 0.18s ease;
+  padding-bottom: 1px;
+
+  &:hover {
+    color: var(--dark);
+    background-color: var(--highlighter-sweep);
+    background-size: 100% 2px;
+  }
+
+  &.internal {
+    background-color: var(--highlight);
+    border-radius: 2px;
+    padding: 0.05rem 0.22rem;
+
+    &:hover {
+      background-color: var(--highlighter-sweep);
+    }
+
+    &.tag-link {
+      font-family: var(--codeFont);
+      font-size: 0.76rem;
+      font-weight: 500;
+      background-image: none;
+      border: 1px solid var(--lightgray);
+      border-radius: 2px;
+      padding: 0.12rem 0.45rem;
+      background-color: var(--paper-card);
+
+      &:hover {
+        background-image: none;
+        border-color: var(--tertiary);
+        background-color: var(--highlighter-sweep);
+      }
+    }
+  }
+}
+
+// Prevent anchor icons inside headings from inheriting underlines
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  a[role="anchor"] {
+    background-image: none;
+    background-color: transparent;
+  }
+}
+
+// ----------------------------------------------------------------------------
+// 4. Folder Listings & Tag Pills (Removes stray hollow bullet circles)
+// ----------------------------------------------------------------------------
+ul.section-ul {
+  list-style: none;
+  padding-left: 0;
+  margin-top: 1.5rem;
+
+  > li.section-li {
+    list-style: none;
+    margin-bottom: 0.9rem;
+  }
+}
+
+.section {
+  gap: 0.75rem;
+  align-items: baseline;
+
+  > .meta {
+    font-family: var(--codeFont);
+    font-size: 0.78rem;
+    color: var(--gray);
+    white-space: nowrap;
+  }
+
+  > .desc h3 {
+    margin: 0;
+    font-style: normal;
+  }
+}
+
+ul.tags {
+  list-style: none;
+  padding-left: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  align-items: center;
+
+  > li {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: inline-flex;
+  }
+}
+
+// ----------------------------------------------------------------------------
+// 5. Index-Card Sidebars (Explorer, TOC, Graph, Backlinks)
+// ----------------------------------------------------------------------------
+.sidebar {
+  .explorer,
+  .toc,
+  .graph,
+  .backlinks {
+    background-color: var(--paper-card);
+    border: 1px solid var(--lightgray);
+    border-radius: 3px;
+    padding: 0.85rem 0.9rem;
+    box-shadow: var(--paper-card-shadow);
+    box-sizing: border-box;
+  }
+
+  .explorer {
+    // Give long filenames (like Neighborhoods.excalidraw) breathing room so they
+    // don't wrap off a single orphaned letter.
+    ul.explorer-ul,
+    .explorer-content ul {
+      list-style: none;
+      padding-left: 0;
+
+      ul {
+        padding-left: 0.85rem;
+      }
+
+      li {
+        margin: 0.16rem 0;
+      }
+
+      a,
+      button.folder-button {
+        font-size: 0.84rem;
+        line-height: 1.38;
+        overflow-wrap: break-word;
+        word-break: normal;
+        hyphens: none;
+      }
+    }
+  }
+
+  .explorer .title-button h2,
+  .toc button.toc-header h3,
+  .graph > h3,
+  .backlinks > h3 {
+    font-family: var(--codeFont);
+    font-size: 0.74rem;
+    font-style: normal;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--tertiary);
+    margin: 0;
+  }
+
+  .graph > .graph-outer {
+    border: 1px dashed var(--ink-stitch);
+    border-radius: 2px;
+    background-color: var(--paper-sheet);
+    margin-top: 0.5rem;
+  }
+}
+
+// Toolbar buttons (Search, Darkmode, Reader Mode) styled like ink stamps/tabs
+.search > .search-button {
+  background-color: var(--paper-sheet);
+  border: 1px solid var(--lightgray);
+  border-radius: 3px;
+  font-family: var(--codeFont);
+  font-size: 0.78rem;
+  box-shadow: var(--paper-card-shadow);
+  transition: border-color 0.18s ease;
+
+  &:hover {
+    border-color: var(--tertiary);
+  }
+}
+
+.darkmode,
+.readermode {
+  color: var(--darkgray);
+
+  &:hover {
+    color: var(--tertiary);
+  }
+}
+
+// ----------------------------------------------------------------------------
+// 6. Blockquotes, Callouts & Code Blocks (Taped Notes & Margin Cards)
+// ----------------------------------------------------------------------------
+blockquote {
+  margin: 1.5rem 0;
+  padding: 0.75rem 1.25rem;
+  background-color: var(--paper-card);
+  border-left: 3px solid var(--tertiary);
+  border-radius: 0 3px 3px 0;
+  font-style: italic;
+  box-shadow: var(--paper-card-shadow);
+}
+
+.callout {
+  border-radius: 3px;
+  border: 1px solid var(--lightgray);
+  border-left: 3px solid var(--color, var(--secondary));
+  box-shadow: var(--paper-card-shadow);
+  position: relative;
+}
+
+pre {
+  background-color: var(--paper-card) !important;
+  border: 1px solid var(--lightgray);
+  border-radius: 3px;
+  box-shadow: inset 0 1px 3px rgba(45, 36, 24, 0.04);
+}
+
+:not(pre) > code {
+  background-color: var(--paper-card);
+  border: 1px solid var(--lightgray);
+  border-radius: 2px;
+  font-size: 0.86em;
+  padding: 0.08rem 0.28rem;
+}
+
+// ----------------------------------------------------------------------------
+// 7. Ruled Ledger Tables (Great for long NYC lists & recipes)
+// ----------------------------------------------------------------------------
+.table-container {
+  background-color: var(--paper-sheet);
+  border: 1px solid var(--lightgray);
+  border-radius: 3px;
+  padding: 0.25rem 0.5rem;
+  margin: 1.25rem 0;
+
+  > table {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    font-size: 0.92rem;
+
+    th {
+      font-family: var(--codeFont);
+      font-size: 0.76rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--tertiary);
+      border-bottom: 2px solid var(--ink-stitch);
+      padding: 0.55rem 0.65rem;
+    }
+
+    td {
+      padding: 0.42rem 0.65rem;
+      border-bottom: 1px solid var(--paper-rule);
+    }
+
+    tbody tr:hover {
+      background-color: var(--highlight);
+    }
+  }
+}
+
+// ----------------------------------------------------------------------------
+// 8. Footer (Aligned with the center notebook text column)
+// ----------------------------------------------------------------------------
+.page > #quartz-body > footer {
+  box-sizing: border-box;
+  margin: 1.25rem 0 0 0;
+  padding: 1rem 2.25rem 2.25rem 3.5rem;
+  border-top: 1px dashed var(--ink-stitch);
+  font-family: var(--codeFont);
+  font-size: 0.78rem;
+  color: var(--gray);
+  opacity: 0.92;
+
+  @media all and ($mobile) {
+    padding: 1rem 1.25rem 2rem 1.65rem;
+  }
+
+  ul {
+    list-style: none;
+    padding-left: 0;
+    margin: 0.5rem 0 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+}
