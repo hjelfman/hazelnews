@@ -68,3 +68,4 @@ date: 2026-11-25
 | Vinnie's Pizzaria                    | American-Italian | Williamsburg      | Vegan                | ⭐    |         |
 | Two Boots Pizza                      | American-Italian | Greenwich Village | Vegan                | ⭐    |         |
 | Uptown Veg                           | Jamaican         | Central Harlem    | Vegan                | ⭐    |         |
+| Ruzana                               | Jordanian        | Bay Ridge         | -                    | ⭐    | ⭐       |
